@@ -10,9 +10,9 @@ H_INV = np.linalg.inv(H_MAT)
 env, unity = launch_sim()
 obs, info = env.reset()
 
-def get_line_pts(steer: float, k: float, h_inv: np.ndarray):
+def get_line_pts(steer: float, k_curve: float, h_inv: np.ndarray):
     s = np.linspace(0.0, BEV - 1.0, 25, dtype=np.float32)
-    bev_pts = np.stack([(BEV * 0.5) + k * steer * (s ** 2), (BEV - 1.0) - s], axis=1)
+    bev_pts = np.stack([(BEV * 0.5) + k_curve * steer * (s ** 2), (BEV - 1.0) - s], axis=1)
     cam_pts = cv2.perspectiveTransform(bev_pts.reshape(-1, 1, 2), h_inv).reshape(-1, 2)
     return (cam_pts * (VIS / CAM)).astype(np.int32), (bev_pts * (VIS / BEV)).astype(np.int32)
 
